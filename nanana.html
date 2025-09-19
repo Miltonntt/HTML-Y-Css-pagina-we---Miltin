@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Quiz sobre CRM, ERP, SCM y más</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #222;
+    color: white;
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 20px;
+    border-radius: 10px;
+  }
+  h1, h2 {
+    color: #7a63ff;
+  }
+  .question {
+    margin-bottom: 15px;
+  }
+  button {
+    padding: 10px 15px;
+    background-color: #7a63ff;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  button:hover {
+    background-color: #5a48cc;
+  }
+  .answers label {
+    display: block;
+    margin-bottom: 10px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<h1>Quiz: Administración y Análisis</h1>
+
+<div id="quiz-container">
+  <div id="question"></div>
+  <div class="answers"></div>
+  <button id="next-btn">Siguiente</button>
+</div>
+
+<div id="result" style="display:none;">
+  <h2>Resultados</h2>
+  <p>Obtuviste <span id="score"></span> de <span id="total"></span> puntos.</p>
+  <button onclick="location.reload()">Reintentar</button>
+</div>
+
+<script>
+  const quizData = [
+    {
+      question: "¿Qué es un CRM?",
+      answers: {
+        a: "Un sistema para gestionar relaciones con clientes",
+        b: "Un software para diseño gráfico",
+        c: "Un tipo de hardware",
+        d: "Un lenguaje de programación"
+      },
+      correct: "a"
+    },
+    {
+      question: "¿Cuál es una ventaja de un ERP?",
+      answers: {
+        a: "No requiere inversión",
+        b: "Mejora la gestión de recursos empresariales",
+        c: "Solo sirve para crear gráficos",
+        d: "Nada, es desventajoso"
+      },
+      correct: "b"
+    },
+    {
+      question: "¿Qué función tiene un SCM?",
+      answers: {
+        a: "Controla y optimiza la cadena de suministro",
+        b: "Gestiona bases de datos internas",
+        c: "Es un tipo de dispositivo móvil",
+        d: "No tiene función"
+      },
+      correct: "a"
+    },
+    {
+      question: "¿Qué es un taller de análisis?",
+      answers: {
+        a: "Una reunión para examinar problemas o procesos",
+        b: "Una clase de pintura",
+        c: "Un software de diseño",
+        d: "Una auditoría financiera"
+      },
+      correct: "a"
+    },
+    {
+      question: "¿Qué significa viabilidad en un proyecto?",
+      answers: {
+        a: "Capacidad para que el proyecto sea posible y exitoso",
+        b: "El costo total del proyecto",
+        c: "Las horas de trabajo necesarias",
+        d: "Ninguna de las anteriores"
+      },
+      correct: "a"
+    },
+    {
+      question: "¿Cuál es la diferencia entre viabilidad y factibilidad?",
+      answers: {
+        a: "Viabilidad es posibilidad y éxito; factibilidad es evaluación técnica y económica",
+        b: "Son la misma cosa",
+        c: "Viabilidad es solo técnica, factibilidad solo legal",
+        d: "Ninguna es correcta"
+      },
+      correct: "a"
+    }
+  ];
+
+  let currentQuestion = 0;
+  let score = 0;
+
+  const questionEl = document.getElementById('question');
+  const answersEl = document.querySelector('.answers');
+  const nextBtn = document.getElementById('next-btn');
+  const resultEl = document.getElementById('result');
+  const quizContainer = document.getElementById('quiz-container');
+
+  function loadQuestion() {
+    const currentQuiz = quizData[currentQuestion];
+    questionEl.textContent = currentQuiz.question;
+    answersEl.innerHTML = '';
+    for (const letter in currentQuiz.answers) {
+      const answer = currentQuiz.answers[letter];
+      const label = document.createElement('label');
+      label.innerHTML = `
+        <input type="radio" name="answer" value="${letter}"> ${answer}
+      `;
+      answersEl.appendChild(label);
+    }
+  }
+
+  nextBtn.addEventListener('click', () => {
+    const selected = document.querySelector('input[name="answer"]:checked');
+    if (!selected) {
+      alert('Por favor selecciona una respuesta.');
+      return;
+    }
+    if(selected.value === quizData[currentQuestion].correct) {
+      score++;
+    }
+    currentQuestion++;
+    if(currentQuestion < quizData.length) {
+      loadQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  function showResult() {
+    quizContainer.style.display = 'none';
+    resultEl.style.display = 'block';
+    document.getElementById('score').textContent = score;
+    document.getElementById('total').textContent = quizData.length;
+  }
+
+  loadQuestion();
+</script>
+
+</body>
+</html>
